@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do List Web App</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0d2b5c;
+    color:white;
+}
+.header{
+    background:white;
+    color:gray;
+    padding:20px;
+    text-align:center;
+    font-size:30px;
+    font-weight:bold;
+}
+.container{
+    display:flex;
+    justify-content:space-around;
+    align-items:flex-start;
+    gap:20px;
+    padding:30px;
+    flex-wrap:wrap;
+}
+.form-box{
+    background:white;
+    width:300px;
+    padding:20px;
+    border-radius:10px;
+}
+input, textarea{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:16px;
+    box-sizing:border-box;
+}
+textarea{
+    height:150px;
+    resize:none;
+}
+.save-btn{
+    width:100%;
+    padding:12px;
+    background:limegreen;
+    color:white;
+    border:none;
+    border-radius:5px;
+    margin-top:20px;
+    font-size:18px;
+    cursor:pointer;
+}
+.task-section{
+    width:55%;
+    overflow:hidden;
+}
+.section-title{
+    font-size:28px;
+    margin-bottom:15px;
+}
+.task{
+    background:white;
+    color:black;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:15px;
+    width:100%;
+    box-sizing:border-box;
+    word-wrap:break-word;
+}
+.task h3{
+    margin:0;
+}
+.task p{
+    margin:10px 0;
+}
+.time{
+    color:gray;
+    font-size:14px;
+}
+.buttons{
+    margin-top:10px;
+}
+.complete{
+    background:green;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:5px;
+    cursor:pointer;
+}
+.edit{
+    background:orange;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:5px;
+    cursor:pointer;
+}
+.delete{
+    background:red;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:5px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+<div class="header">
+To-Do List Web App
+</div>
+<div class="container">
+<div class="form-box">
+<input type="text" id="title" placeholder="Task Title">
+<textarea id="desc" placeholder="Task Description"></textarea>
+<button class="save-btn" onclick="addTask()">
+Save Task
+</button>
+</div>
+<div class="task-section">
+<h2 class="section-title">Pending Tasks</h2>
+<div id="pendingTasks"></div>
+<h2 class="section-title">Completed Tasks</h2>
+<div id="completedTasks"></div>
+</div>
+</div>
+<script>
+function addTask(){
+    let title = document.getElementById("title").value;
+    let desc = document.getElementById("desc").value;
+    if(title=="" || desc==""){
+        alert("Please fill all fields");
+        return;
+    }
+    let date = new Date();
+    let task = document.createElement("div");
+    task.className = "task";
+    task.innerHTML = `
+    <h3>${title}</h3>
+    <p>${desc}</p>
+    <div class="time">
+    Added : ${date.toLocaleString()}
+    </div>
+    <div class="buttons">
+    <button class="complete"
+    onclick="completeTask(this)">
+    Complete
+    </button>
+    <button class="edit"
+    onclick="editTask(this)">
+    Edit
+    </button>
+    <button class="delete"
+    onclick="deleteTask(this)">
+    Delete
+    </button>
+    </div>
+    `;
+    document.getElementById("pendingTasks")
+    .appendChild(task);
+    document.getElementById("title").value="";
+    document.getElementById("desc").value="";
+}
+function completeTask(button){
+    let task = button.parentElement.parentElement;
+    button.remove();
+    document.getElementById("completedTasks")
+    .appendChild(task);
+}
+function deleteTask(button){
+    button.parentElement.parentElement.remove();
+}
+function editTask(button){
+    let task = button.parentElement.parentElement;
+    let title = task.querySelector("h3");
+    let desc = task.querySelector("p");
+    let newTitle = prompt(
+    "Edit Title",
+    title.innerText
+    );
+    let newDesc = prompt(
+    "Edit Description",
+    desc.innerText
+    );
+    if(newTitle!=null){
+        title.innerText = newTitle;
+    }
+    if(newDesc!=null){
+        desc.innerText = newDesc;
+    }
+}
+</script>
+</body>
+</html>
